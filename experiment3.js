@@ -1,11 +1,11 @@
 const express = require("express");
 const path = require("path");
-
+const cors = require("cors");
 const app = express();
 
 app.use(express.json());
 app.use(express.static("public"));
-
+app.use(cors());
 let students = [
   { id: 1, name: "Satish", course: "CSE" },
   { id: 2, name: "Rahul", course: "IT" },
@@ -19,8 +19,7 @@ app.post("/api/students", (req, res) => {
   const student = {
     id: Date.now(),
     name: req.body.name,
-    course: req.body,
-    course,
+    course: req.body.course,
   };
 
   students.push(student);
