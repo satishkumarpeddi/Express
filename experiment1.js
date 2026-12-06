@@ -4,6 +4,12 @@ require("dotenv").config({
   path: path.resolve(__dirname, "./.env"),
 });
 
+/***
+ * const express = require('express') --> type = "commonjs"
+ * import express from 'express' --> type = "module"
+ * REST API --> Representational state transfer application programming interface
+ */
+
 const app = express();
 app.use(express.json());
 
