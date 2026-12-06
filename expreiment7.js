@@ -2,7 +2,6 @@ const express = require("express");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const path = require("path");
-const { error } = require("console");
 require("dotenv").config({
   path: path.resolve(__dirname, "./.env"),
 });
@@ -44,7 +43,7 @@ app.post("/login", async (req, res) => {
 
   if (!user) {
     return res.status(404).json({
-      message: "User ",
+      message: "User not found",
     });
   }
 
