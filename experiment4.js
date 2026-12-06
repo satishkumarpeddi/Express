@@ -32,6 +32,11 @@ app.post("/students", async (req, res) => {
     const student = await Student.create(req.body);
     res.status(201).json(student);
   } catch (error) {
+    if (error.code === 11000) {
+      return res
+        .status(409)
+        .json({ message: "Email already exists in the database." });
+    }
     res.status(400).json({ error: error.message });
   }
 });
